@@ -1,0 +1,26 @@
+# .NET build artifacts
+bin/
+obj/
+publish/
+installer/
+
+# Executables and archives
+*.exe
+*.zip
+*.dll
+*.pdb
+
+# Build logs and temporary outputs
+build_error*.txt
+build_errors*.txt
+build*.txt
+build.log
+msbuild.log
+all_output.txt
+clean_build.txt
+*.log
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo

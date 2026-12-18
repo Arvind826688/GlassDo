@@ -1,0 +1,111 @@
+<Page x:Class="GlassDo.Views.HistoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GlassDo.Views"
+    xmlns:models="using:GlassDo.Models"
+    xmlns:vm="using:GlassDo.ViewModels" Background="Transparent" Loaded="Page_Loaded">
+
+    <Grid Padding="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="History" Style="{StaticResource TitleTextStyle}"/>
+            <TextBlock Text="Your completed routines" Style="{StaticResource SubtitleTextStyle}" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Today's Stats -->
+        <Border Grid.Row="1" Style="{StaticResource GlassCardStyle}" Margin="0,0,0,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                    <TextBlock x:Name="TodayCountText" Text="0" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Center" FontSize="32"/>
+                    <TextBlock Text="Completed Today" Style="{StaticResource CaptionTextStyle}" HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                    <TextBlock x:Name="TodayTimeText" Text="0:00" Style="{StaticResource TitleTextStyle}" HorizontalAlignment="Center" FontSize="32"/>
+                    <TextBlock Text="Time Today" Style="{StaticResource CaptionTextStyle}" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- History List -->
+        <ScrollViewer Grid.Row="2">
+            <ItemsRepeater x:Name="HistoryList">
+                <ItemsRepeater.Layout>
+                    <StackLayout Spacing="16"/>
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HistoryGroup">
+                        <StackPanel>
+                            <!-- Date Group Header -->
+                            <TextBlock Text="{x:Bind DateGroup}" Style="{StaticResource SubtitleTextStyle}" Margin="0,0,0,8"/>
+
+                            <!-- History Items -->
+                            <ItemsRepeater ItemsSource="{x:Bind Items}">
+                                <ItemsRepeater.Layout>
+                                    <StackLayout Spacing="8"/>
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="models:RoutineHistory">
+                                        <Border Style="{StaticResource GlassCardStyle}" Padding="12">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Icon -->
+                                                <Border Grid.Column="0" Background="{StaticResource GlassBackgroundBrush}" CornerRadius="8" Width="40" Height="40" Margin="0,0,12,0">
+                                                    <TextBlock Text="{x:Bind RoutineIcon}" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+
+                                                <!-- Info -->
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{x:Bind RoutineTitle}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold"/>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Text="{x:Bind TimeDisplay}" Style="{StaticResource CaptionTextStyle}"/>
+                                                        <TextBlock Text="•" Style="{StaticResource CaptionTextStyle}"/>
+                                                        <TextBlock Text="{x:Bind DurationDisplay}" Style="{StaticResource CaptionTextStyle}"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                                <!-- Completion Badge -->
+                                                <Border Grid.Column="2" Background="{StaticResource AccentBrush}" CornerRadius="12" Padding="8,4" VerticalAlignment="Center">
+                                                    <TextBlock FontSize="11" Foreground="White">
+                                                        <Run Text="{x:Bind CompletionPercent}"/>
+                                                        <Run Text="%"/>
+                                                    </TextBlock>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+        </ScrollViewer>
+
+        <!-- Empty State -->
+        <StackPanel x:Name="EmptyState" Grid.Row="2" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="📋" FontSize="48" HorizontalAlignment="Center"/>
+            <TextBlock Text="No history yet" Style="{StaticResource SubtitleTextStyle}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+            <TextBlock Text="Complete a routine to see it here" Style="{StaticResource CaptionTextStyle}" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Loading -->
+        <ProgressRing x:Name="LoadingRing" Grid.Row="2" Width="48" Height="48"/>
+    </Grid>
+</Page>

@@ -1,0 +1,70 @@
+<Page x:Class="GlassDo.Views.CompactPlayerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GlassDo.Views" Background="Transparent">
+
+    <Grid Padding="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Current Step Timer -->
+        <Border Grid.Row="0" Background="{StaticResource GlassBackgroundBrush}" CornerRadius="12" Padding="12" Margin="0,0,0,8">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{x:Bind ViewModel.CurrentRoutine.Icon, Mode=OneWay}" FontSize="24" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="{x:Bind ViewModel.CurrentStep.Title, Mode=OneWay}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{x:Bind ViewModel.StepProgressText, Mode=OneWay}" Style="{StaticResource CaptionTextStyle}"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Timer -->
+                <TextBlock Text="{x:Bind ViewModel.TimeDisplay, Mode=OneWay}" Style="{StaticResource TimerTextStyle}" FontSize="48" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+
+                <!-- Progress -->
+                <ProgressBar Value="{x:Bind ViewModel.ProgressValue, Mode=OneWay}" Maximum="100" Height="4" Foreground="{StaticResource AccentBrush}" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Controls -->
+        <Grid Grid.Row="1" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Background="Transparent" BorderThickness="0" HorizontalAlignment="Right" Margin="0,0,8,0" Click="PreviousButton_Click">
+                <FontIcon Glyph="&#xE892;" FontSize="14"/>
+            </Button>
+
+            <Button Grid.Column="1" Background="{StaticResource AccentBrush}" Width="44" Height="44" CornerRadius="22" Padding="0" Click="PlayPauseButton_Click">
+                <FontIcon x:Name="PlayPauseIcon" Glyph="&#xE768;" FontSize="18"/>
+            </Button>
+
+            <Button Grid.Column="2" Background="Transparent" BorderThickness="0" HorizontalAlignment="Left" Margin="8,0,0,0" Click="NextButton_Click">
+                <FontIcon Glyph="&#xE893;" FontSize="14"/>
+            </Button>
+        </Grid>
+
+        <!-- Steps List -->
+        <ScrollViewer Grid.Row="2">
+            <ItemsRepeater x:Name="StepsList">
+                <ItemsRepeater.Layout>
+                    <StackLayout Spacing="4"/>
+                </ItemsRepeater.Layout>
+            </ItemsRepeater>
+        </ScrollViewer>
+
+        <!-- Stop/Back Button -->
+        <Button Grid.Row="3" Content="Stop" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="StopButton_Click"/>
+    </Grid>
+</Page>

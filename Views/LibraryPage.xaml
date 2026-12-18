@@ -1,0 +1,114 @@
+<Page x:Class="GlassDo.Views.LibraryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GlassDo.Views"
+    xmlns:models="using:GlassDo.Models" Background="Transparent" Loaded="Page_Loaded">
+
+    <Grid Padding="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Your Routines" Style="{StaticResource TitleTextStyle}"/>
+                <TextBlock Text="Select a routine to begin" Style="{StaticResource SubtitleTextStyle}" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <!-- Add Button in Header -->
+            <Button Grid.Column="1" Style="{StaticResource PrimaryButtonStyle}" Padding="16,10" Click="AddButton_Click">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE710;" FontSize="14"/>
+                    <TextBlock Text="New" FontSize="13"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <!-- Routine List -->
+        <ScrollViewer Grid.Row="1">
+            <ItemsRepeater x:Name="RoutinesList" ItemsSource="{x:Bind ViewModel.Routines, Mode=OneWay}">
+                <ItemsRepeater.Layout>
+                    <StackLayout Spacing="12"/>
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="models:Routine">
+                        <Border Style="{StaticResource GlassCardStyle}" PointerEntered="Card_PointerEntered" PointerExited="Card_PointerExited">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Icon -->
+                                <Border Grid.Column="0" Background="{StaticResource GlassBackgroundBrush}" CornerRadius="12" Width="56" Height="56" Margin="0,0,16,0">
+                                    <TextBlock Text="{x:Bind Icon}" Style="{StaticResource EmojiIconStyle}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+
+                                <!-- Info -->
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="{x:Bind Title}" Style="{StaticResource BodyTextStyle}" FontWeight="SemiBold"/>
+                                        <!-- Recurring Badge -->
+                                        <Border Visibility="{x:Bind IsRecurring}" Background="{StaticResource AccentBrush}" CornerRadius="4" Padding="6,2">
+                                            <TextBlock Text="{x:Bind RecurringDisplay}" FontSize="10" Foreground="White"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,4,0,0">
+                                        <TextBlock Style="{StaticResource CaptionTextStyle}">
+                                            <Run Text="{x:Bind StepCount}"/>
+                                            <Run Text="steps"/>
+                                        </TextBlock>
+                                        <TextBlock Text="•" Style="{StaticResource CaptionTextStyle}"/>
+                                        <TextBlock Text="{x:Bind TotalDurationDisplay}" Style="{StaticResource CaptionTextStyle}"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Edit Button -->
+                                <Button Grid.Column="2" Style="{StaticResource IconButtonStyle}" Width="40" Height="40" Click="EditButton_Click" Tag="{x:Bind}" ToolTipService.ToolTip="Edit">
+                                    <FontIcon Glyph="&#xE70F;" FontSize="14"/>
+                                </Button>
+
+                                <!-- Delete Button -->
+                                <Button Grid.Column="3" Style="{StaticResource IconButtonStyle}" Width="40" Height="40" Click="DeleteButton_Click" Tag="{x:Bind}" ToolTipService.ToolTip="Delete">
+                                    <FontIcon Glyph="&#xE74D;" FontSize="14"/>
+                                </Button>
+
+                                <!-- Play Button -->
+                                <Button Grid.Column="4" Style="{StaticResource PrimaryButtonStyle}" Width="48" Height="48" Padding="0" CornerRadius="24" Click="PlayButton_Click" Tag="{x:Bind}" ToolTipService.ToolTip="Start">
+                                    <FontIcon Glyph="&#xE768;" FontSize="18"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+        </ScrollViewer>
+
+        <!-- Empty State -->
+        <StackPanel x:Name="EmptyState" Grid.Row="1" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="⏱️" FontSize="64" HorizontalAlignment="Center"/>
+            <TextBlock Text="No routines yet" Style="{StaticResource SubtitleTextStyle}" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+            <TextBlock Text="Create your first routine to get started" Style="{StaticResource CaptionTextStyle}" HorizontalAlignment="Center" Margin="0,4,0,16"/>
+            <Button Style="{StaticResource PrimaryButtonStyle}" Click="AddButton_Click" HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE710;" FontSize="14"/>
+                    <TextBlock Text="Create Routine"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <!-- Loading Indicator -->
+        <ProgressRing x:Name="LoadingRing" Grid.Row="1" IsActive="{x:Bind ViewModel.IsLoading, Mode=OneWay}" Width="48" Height="48"/>
+    </Grid>
+</Page>
